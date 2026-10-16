@@ -1,0 +1,108 @@
+{
+  "project": {
+    "id": "1f5609cd-7f38-46bd-9457-76824f75bfb2",
+    "title": "Campus water audit (synthetic example)",
+    "deadline": "2026-10-21"
+  },
+  "members": [
+    {
+      "id": "maya",
+      "name": "Maya"
+    },
+    {
+      "id": "noah",
+      "name": "Noah"
+    }
+  ],
+  "capacity": [
+    {
+      "memberId": "maya",
+      "date": "2026-10-17",
+      "minutes": 60
+    },
+    {
+      "memberId": "noah",
+      "date": "2026-10-17",
+      "minutes": 60
+    },
+    {
+      "memberId": "noah",
+      "date": "2026-10-18",
+      "minutes": 60
+    }
+  ],
+  "criteria": [
+    {
+      "id": "method",
+      "title": "Explain a reproducible sampling method",
+      "required": true
+    },
+    {
+      "id": "analysis",
+      "title": "Show the data and its limitations",
+      "required": true
+    },
+    {
+      "id": "prototype",
+      "title": "Demonstrate the working dashboard",
+      "required": true
+    },
+    {
+      "id": "walkthrough",
+      "title": "Record a clear two-minute walkthrough",
+      "required": true
+    }
+  ],
+  "tasks": [
+    {
+      "id": "method-task",
+      "title": "Write the sampling protocol",
+      "criterionId": "method",
+      "ownerId": "maya",
+      "minutes": 60,
+      "status": "done"
+    },
+    {
+      "id": "analysis-task",
+      "title": "Summarize the readings",
+      "criterionId": "analysis",
+      "ownerId": "noah",
+      "minutes": 90,
+      "status": "done"
+    },
+    {
+      "id": "prototype-task",
+      "title": "Check the dashboard with a new dataset",
+      "criterionId": "prototype",
+      "ownerId": "maya",
+      "minutes": 90,
+      "status": "todo"
+    },
+    {
+      "id": "walkthrough-task",
+      "title": "Record and review the walkthrough",
+      "criterionId": "walkthrough",
+      "ownerId": "noah",
+      "minutes": 120,
+      "status": "todo"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "method-evidence",
+      "criterionId": "method",
+      "title": "Sampling protocol",
+      "location": "example/protocol.pdf",
+      "verified": true,
+      "note": "Synthetic example: review flag is illustrative. No real file is attached."
+    },
+    {
+      "id": "prototype-evidence",
+      "criterionId": "prototype",
+      "title": "Dashboard build",
+      "location": "example/dashboard/",
+      "verified": false,
+      "note": "Synthetic placeholder. Needs a clean run with the new dataset."
+    }
+  ]
+}

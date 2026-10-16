@@ -1,0 +1,54 @@
+# Fieldwork demo recording guide
+
+Target length: 2–3 minutes. This file is a script and capture checklist; no video or user test is claimed. Use the synthetic sample and identify it as such. Capture the actual running version and its real numbers instead of reading invented results.
+
+## 0:00–0:20 — The decision
+
+Open the local app with the synthetic example visible. Say:
+
+> “Fieldwork helps a team prepare a submission with checked evidence and a workload that fits. This is a synthetic example. A task can be done while its required evidence is still missing.”
+
+Point to the project's deadline and the evidence status. Keep the relevant section large enough to read.
+
+## 0:20–0:55 — Done does not create proof
+
+Select a required criterion with a completed task and missing or unchecked evidence. Show its evidence location field and verification control. Say:
+
+> “The task records completed work. Evidence has its own review state. Marking the task done does not assert that a recording, document or link has been checked.”
+
+If demonstrating verification, open and inspect the real demonstration artifact first. Otherwise leave it unchecked. Do not mark a nonexistent sample artifact verified merely to improve the display.
+
+## 0:55–1:35 — Find the capacity gap
+
+Show a pending task whose owner lacks enough available minutes before the deadline. Point to the unscheduled minutes and compare them with that owner's dates. Say:
+
+> “This owner's remaining work does not fit. Another person's spare time does not silently cover it.”
+
+Add an actual planning capacity entry or increase an existing entry for that owner on a date between the planning date and deadline. Show the recalculated allocation and deficit. Describe the values actually displayed. An estimate fitting into a plan is not a claim that the work has been completed.
+
+## 1:35–2:15 — Carry the plan forward
+
+Download the JSON and import that file to demonstrate the portable manual handoff. Export the Markdown handoff and show criteria, evidence status and remaining work. Download the calendar file and explain:
+
+> “The calendar uses all-day workload reminders. It lists minutes and tasks without inventing meeting times or sending invitations.”
+
+If opening a calendar application would add events, preview the file instead or clearly label the import as a separate user action.
+
+## 2:15–2:40 — Limits and close
+
+Say:
+
+> “Everything here runs locally. Evidence verification is a team declaration, and duration estimates remain estimates. Fieldwork makes missing proof and capacity gaps visible so the team can decide what to do next.”
+
+Show the final app state, then the source or downloadable artifact link only once those artifacts exist.
+
+## Capture checks
+
+- State that the example is synthetic. Do not imply a real participant study.
+- Use a required criterion with completed work but missing or unchecked proof.
+- Show a real deficit, then add capacity for the same owner within the planning window.
+- Keep the exact deadline hour limitation visible in the product or mention that event closing times must be checked separately.
+- Capture a real screenshot from the same version used for the recording.
+- Run the tests for that version and retain the actual result with the submission evidence.
+- Do not display personal files, secrets or unrelated browser tabs during recording.
+- Label this document as a guide until a video has actually been recorded and attached.

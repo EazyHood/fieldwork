@@ -1,0 +1,38 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Fieldwork//Workload planner//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:fieldwork-1f5609cd-7f38-46bd-9457-76824f75bfb2-maya-20261017@fieldwork.
+ local
+DTSTAMP:20261016T000000Z
+DTSTART;VALUE=DATE:20261017
+DTEND;VALUE=DATE:20261018
+SUMMARY:Campus water audit (synthetic example) — Maya — 60 min
+DESCRIPTION:Planned workload only\; no appointment time or invitation.\nDea
+ dline: 2026-10-21\n60 min — Check the dashboard with a new dataset
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fieldwork-1f5609cd-7f38-46bd-9457-76824f75bfb2-noah-20261017@fieldwork.
+ local
+DTSTAMP:20261016T000000Z
+DTSTART;VALUE=DATE:20261017
+DTEND;VALUE=DATE:20261018
+SUMMARY:Campus water audit (synthetic example) — Noah — 60 min
+DESCRIPTION:Planned workload only\; no appointment time or invitation.\nDea
+ dline: 2026-10-21\n60 min — Record and review the walkthrough
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fieldwork-1f5609cd-7f38-46bd-9457-76824f75bfb2-noah-20261018@fieldwork.
+ local
+DTSTAMP:20261016T000000Z
+DTSTART;VALUE=DATE:20261018
+DTEND;VALUE=DATE:20261019
+SUMMARY:Campus water audit (synthetic example) — Noah — 60 min
+DESCRIPTION:Planned workload only\; no appointment time or invitation.\nDea
+ dline: 2026-10-21\n60 min — Record and review the walkthrough
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
