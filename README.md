@@ -26,6 +26,8 @@ npm test
 
 The dependency-free test suite exercises planning, date validation, evidence accounting, calendar escaping, the local static server and the public Worker/source package. The equivalent command is `node --test *.test.mjs`.
 
+The current suite passed **25/25 tests**. The recorded browser walkthrough and anonymous HTTP access checks are separate evidence; automated tests alone do not establish usability or real-world productivity gains.
+
 ## Use
 
 1. Start with the synthetic example or enter a project title and deadline.

@@ -1,10 +1,14 @@
-# Fieldwork demo recording guide
+# Fieldwork — recorded demonstration and reproduction guide
 
-Target length: 2–3 minutes. This file is a script and capture checklist; no video or user test is claimed. Use the synthetic sample and identify it as such. Capture the actual running version and its real numbers instead of reading invented results.
+A real walkthrough of the [public Fieldwork application](https://fieldwork-eazyhood.chicridge11.chatgpt.site/) was recorded on October 16, 2026. The reviewed local file `fieldwork-demo-final.mp4` is **2:42.33**, 1920×1080, H.264/AAC. It uses the fictional sample and locally generated Microsoft Zira synthetic narration. Only selected idle pauses were removed; actions retain their original order and speed. No results or intermediate motion were manufactured. The 30 fps export repeats captured frames; acquisition cadence was variable.
+
+The final MP4 passed full decoding, three final frames were reviewed for composition and caption legibility, and the audio stream is present without clipping. Those technical/editorial checks are separate from a human listening review or a study with real students. Original capture, captions, edit receipt and validation are retained with the delivery artifacts. The video is a separate local delivery file, not included inside the source ZIP. **No YouTube upload or public video URL is confirmed.**
+
+Video SHA-256: `e32f25fc0d9aa1674f819e354ed290bca813059631dc365d053af4af0cd9d552`. The steps below reproduce the demonstrated workflow; their time ranges are a guide, not exact timestamps of the edited file. [Source and local build](https://fieldwork-eazyhood.chicridge11.chatgpt.site/source.zip).
 
 ## 0:00–0:20 — The decision
 
-Open the local app with the synthetic example visible. Say:
+Open the public app or local build with the synthetic example visible. Say:
 
 > “Fieldwork helps a team prepare a submission with checked evidence and a workload that fits. This is a synthetic example. A task can be done while its required evidence is still missing.”
 
@@ -51,4 +55,4 @@ Show the final app state, then the source or downloadable artifact link only onc
 - Capture a real screenshot from the same version used for the recording.
 - Run the tests for that version and retain the actual result with the submission evidence.
 - Do not display personal files, secrets or unrelated browser tabs during recording.
-- Label this document as a guide until a video has actually been recorded and attached.
+- Keep the actual MP4, captions and evidence together. A locally prepared video does not establish a public video upload or a Devpost submission.

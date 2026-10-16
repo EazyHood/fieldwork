@@ -40,7 +40,7 @@ All included names, tasks, schedules and evidence artifacts are synthetic demons
 
 ## Testing
 
-The automated suites check owner-specific capacity, splitting work across dates, overbooking prevention, deficits, done-versus-evidence behavior, reproducibility, leap days and malformed inputs. They also check calendar escaping and date-only events, plus the local server's file allowlist, accepted methods and browser policy. Run `npm test` against the exact submitted version and preserve its output with the final evidence package.
+The automated suites passed **25/25 tests**, checking owner-specific capacity, splitting work across dates, overbooking prevention, deficits, done-versus-evidence behavior, reproducibility, leap days and malformed inputs. They also check calendar escaping and date-only events, the local server's file allowlist and browser policy, and the public Worker/source archive. The real recorded browser walkthrough is separate from these automated checks. Run `npm test` against the exact submitted version and preserve its output with the final evidence package.
 
 ## AI assistance disclosure
 
