@@ -3,7 +3,10 @@
 **Event:** LaunchPad Hacks  
 **Author:** EazyHood — Universidad del Magdalena (UMagdalena)  
 **Build date:** October 16, 2026  
-**Status:** Local project and draft copy. This document does not confirm a Devpost submission.
+**Status:** Public app and source download; submission copy remains a local draft. No Devpost draft or completed submission is confirmed.
+
+**Try it:** https://fieldwork-eazyhood.chicridge11.chatgpt.site/  
+**Source and local build:** https://fieldwork-eazyhood.chicridge11.chatgpt.site/source.zip
 
 ## Tagline
 
@@ -21,7 +24,7 @@ The project can be carried as a JSON file. A Markdown handoff gathers evidence, 
 
 ## How it was built
 
-The implementation uses browser JavaScript modules, plain HTML and CSS, and a small Node.js static server. The planner and exporters use no external dependencies. The local server has a fixed file allowlist, no project-data endpoints, and a browser policy that blocks network connections.
+The implementation uses browser JavaScript modules, plain HTML and CSS, and a small Node.js static server for the downloadable local build. The public site uses a self-contained Worker to serve the application and source ZIP. The planner and exporters use no external dependencies. Both delivery paths use a fixed file allowlist, no project-data endpoints, and a browser policy that blocks data connections.
 
 The planning contract is portable JSON. Validation rejects invalid dates, unknown references, duplicate IDs and duplicate person/date capacity. Scheduling preserves task priority, respects ownership and capacity, splits tasks across dates and exposes deficits. Calendar text is escaped and folded for iCalendar compatibility.
 
@@ -47,11 +50,12 @@ OpenAI Codex assisted with implementation, documentation and automated testing u
 
 Evaluate the workflow with real teams, measure whether the evidence/capacity distinction helps their decisions, and use that feedback before adding task dependencies or shared editing. These are proposed next steps, not completed work.
 
-## Submission fields still requiring final artifacts
+## Available artifacts and remaining submission work
 
-- Source repository URL: add the actual public repository for the submitted version.
-- Demo or downloadable build: attach or link the final accessible artifact.
-- Screenshot: attach a real screenshot of that version.
-- Optional video: follow `DEMO.md` if recording a 2–3 minute walkthrough.
+- Public demo: https://fieldwork-eazyhood.chicridge11.chatgpt.site/
+- Source and downloadable local build: https://fieldwork-eazyhood.chicridge11.chatgpt.site/source.zip. This is a source archive; no separate public GitHub repository is claimed.
+- Screenshot: real frames from the recorded application are available locally; select and attach the final image in the submission form.
+- Optional video: a reviewed 2:42 walkthrough exists locally, using the fictional sample, synthetic narration and captions. Upload and an accessible video URL are pending.
+- Devpost: no saved project draft or final submission has been confirmed; preserve the actual acknowledgement after submitting.
 
 Reviewed event summary: useful working technology; source where possible; demo/downloadable build; screenshot; optional 2–3 minute video; innovation, usefulness, implementation and presentation rated 1–5. Stated deadline: November 20, 2026. Recheck the [official event](https://launchpad-hacks.devpost.com/) and [rules](https://launchpad-hacks.devpost.com/rules) before the final submission.

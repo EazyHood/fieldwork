@@ -4,6 +4,12 @@ Fieldwork helps a small team turn a submission rubric into evidence and a feasib
 
 Built on October 16, 2026, for the LaunchPad Hacks submission workflow. Author: **EazyHood — Universidad del Magdalena (UMagdalena)**. Development used **OpenAI Codex assistance**. The included example is synthetic; no user study, adoption, prize or measured productivity outcome is claimed.
 
+## Public app and source
+
+[Open Fieldwork](https://fieldwork-eazyhood.chicridge11.chatgpt.site/) or [download the source and local build](https://fieldwork-eazyhood.chicridge11.chatgpt.site/source.zip). The page, browser modules and source ZIP were accessible through anonymous HTTP requests on October 16, 2026. The public Worker serves the same application locally in the browser, without a project-data API or account.
+
+A **2:42** walkthrough of the actual app has been recorded and edited with synthetic narration and captions. It shows the fictional example, the capacity change, and exporting/importing the workspace. The reviewed final MP4 is still local; no public video URL or completed Devpost submission is claimed yet.
+
 ## Run locally
 
 Requires Node.js 22 or newer. No dependencies, account, API key or external service are needed.
@@ -18,7 +24,7 @@ Open [Fieldwork on localhost](http://127.0.0.1:4174). Stop the server with Ctrl+
 npm test
 ```
 
-The dependency-free test suite exercises planning, date validation, evidence accounting, calendar escaping and the local static server. The equivalent command is `node --test planner.test.mjs server.test.mjs`.
+The dependency-free test suite exercises planning, date validation, evidence accounting, calendar escaping, the local static server and the public Worker/source package. The equivalent command is `node --test *.test.mjs`.
 
 ## Use
 
@@ -58,8 +64,10 @@ This is a feasibility aid based on estimates. It does not optimize dependencies,
 
 `planner.mjs` contains validation, scheduling and text exports. `PLANNER.md` documents its portable contract. `app.mjs`, `index.html` and `styles.css` implement the interface. `sample.mjs` contains the synthetic starting data. `server.mjs` serves only those application files on `127.0.0.1:4174` with a restrictive content security policy. Test files cover the core and server independently.
 
+`site-worker.mjs` serves the published application and source download. `build-site.mjs` embeds the allowed files into one Worker while preserving the existing Sites project identity. See `HOSTING.md` for the build process and its limits.
+
 ## LaunchPad submission preparation
 
-The reviewed event checklist calls for useful working technology, a demo or downloadable build, at least one screenshot, and source where possible. A 2–3 minute video is optional. The supplied judging summary rates innovation, usefulness, implementation and presentation from 1 to 5. The stated deadline is **November 20, 2026**; verify the exact displayed closing time on [LaunchPad Hacks](https://launchpad-hacks.devpost.com/) before submitting. `SUBMISSION.md` is draft submission copy and `DEMO.md` is a recording guide, not evidence of a completed submission or a recorded video.
+The reviewed event checklist calls for useful working technology, a demo or downloadable build, at least one screenshot, and source where possible. A 2–3 minute video is optional. The supplied judging summary rates innovation, usefulness, implementation and presentation from 1 to 5. The stated deadline is **November 20, 2026**; verify the exact displayed closing time on [LaunchPad Hacks](https://launchpad-hacks.devpost.com/) before submitting. `SUBMISSION.md` is draft submission copy and `DEMO.md` is the recording guide. Publishing the app and producing the local video do not establish a completed Devpost submission.
 
 Licensed under MIT; see `LICENSE`.
