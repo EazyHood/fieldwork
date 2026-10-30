@@ -38,7 +38,7 @@ The only real case behind this release is the author's own. On 2026-10-29 the La
 
 What it surfaced:
 
-| | Before (commit `b4b80f3`) | After (`Paste a checklist`) |
+| | Before (commit `7cc3b31`) | After (`Paste a checklist`) |
 |---|---|---|
 | Entering the 10 requirements | 10 dialogs, **43 actions** (copy, type, toggle optional, save per line, then delete the starter criterion) | 1 dialog, **5 actions** |
 | Starter criterion | had to be removed by hand | replaced automatically when untouched |

@@ -6,7 +6,7 @@ paraphrased from https://launchpad-hacks.devpost.com/ and /rules on 2026-10-29.
 
 Modes:
   one-by-one  "+ Add criterion" -> type title -> toggle optional -> Save, per line
-              (the only path available up to commit b4b80f3)
+              (the only path available up to commit 7cc3b31)
   paste       "Paste a checklist" -> paste the whole list -> Save
 
 An "action" is one click, one field fill/paste or one key press a person would do.
