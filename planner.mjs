@@ -212,3 +212,28 @@ export function buildCalendarICS(input, options = {}) {
   lines.push('END:VCALENDAR');
   return lines.map(foldLine).join('\r\n') + '\r\n';
 }
+
+/**
+ * Turns a pasted checklist (one criterion per line, e.g. copied from a course syllabus or a
+ * hackathon "What to submit" list) into rubric criteria. Bullets, numbering and Markdown
+ * checkboxes are removed; a trailing "(optional)" marks the criterion optional. Blank lines,
+ * repeated lines and titles already in the rubric (case-insensitive) are skipped, not merged.
+ */
+export function parseCriteriaList(input, existingTitles = []) {
+  if (typeof input !== 'string' || input.length > 60000) error('checklist', 'expected up to 60000 characters of text');
+  const key = value => value.normalize('NFC').toLocaleLowerCase('en').replace(/\s+/g, ' ').trim();
+  const seen = new Set(existingTitles.map(key));
+  const criteria = [], skipped = [];
+  input.split(/\r\n|\r|\n/).forEach((raw, index) => {
+    let title = raw.replace(/^\s*(?:[-*+•·–—]\s+|\d{1,3}[.)]\s+|[a-z][.)]\s+)?(?:\[[ xX]\]\s+)?/, '').trim();
+    if (!title) return;
+    let required = true;
+    const optional = title.match(/^(.*?)[\s,;:\-–—]*\(\s*optional\s*\)\s*\.?$/i);
+    if (optional) { title = optional[1].trim(); required = false; }
+    if (!title) return;
+    text(title, 300, `checklist line ${index + 1}`);
+    if (seen.has(key(title))) { skipped.push(title); return; }
+    seen.add(key(title)); criteria.push({ title, required });
+  });
+  return { criteria, skipped };
+}

@@ -1,0 +1,10 @@
+- Devpost project page with name, short pitch and team members
+- Problem, intended users, solution, technologies, challenges and what was learned
+- Working demo link, downloadable build or recorded walkthrough, with setup steps
+- Screenshots of the main experience
+- Short demo video of about 2-3 minutes (optional)
+- Source-code or project-file link
+- Credits for libraries, assets, AI assistance and pre-existing work
+- Work completed during October 16 - November 20, 2026 clearly identified
+- Limitations explained honestly
+- Judging links accessible through November 25, 2026

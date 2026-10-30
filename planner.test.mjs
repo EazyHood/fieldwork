@@ -171,3 +171,24 @@ test('calendar identity separates projects and survives renaming or deadline cha
   data.project.id = '67feccf2-ad8d-43d2-ac37-3c17ad559b26';
   assert.ok(uids(data).every(id => !original.includes(id)));
 });
+
+test('parses a pasted checklist into criteria: bullets, numbers, checkboxes and optional markers', async () => {
+  const { parseCriteriaList } = await import('./planner.mjs');
+  const pasted = '- Working demo link\r\n2) Screenshots of the main experience\n\n* [ ] Short demo video (optional)\n• Source-code link\n  - working demo LINK  \nLimitations - (Optional).';
+  const result = parseCriteriaList(pasted, ['Source-code link']);
+  assert.deepEqual(result.criteria, [
+    { title: 'Working demo link', required: true },
+    { title: 'Screenshots of the main experience', required: true },
+    { title: 'Short demo video', required: false },
+    { title: 'Limitations', required: false },
+  ]);
+  assert.deepEqual(result.skipped, ['Source-code link', 'working demo LINK']);
+});
+
+test('pasted checklist rejects over-long lines and control characters with the line number', async () => {
+  const { parseCriteriaList } = await import('./planner.mjs');
+  assert.throws(() => parseCriteriaList('ok\n' + 'x'.repeat(301)), /checklist line 2/);
+  assert.throws(() => parseCriteriaList('bad\u0007bell'), /checklist line 1/);
+  assert.throws(() => parseCriteriaList(42), /checklist/);
+  assert.deepEqual(parseCriteriaList(' \n\n- \n(optional)').criteria, []);
+});

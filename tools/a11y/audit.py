@@ -101,7 +101,7 @@ def audit(channel: str, out: Path) -> int:
                     page.click("#paste-criteria")
                     report["states"].append(run_axe(page, f"{tag}:paste-criteria-dialog"))
                     if tag == "desktop":
-                        page.fill("#paste-criteria-text", "- Working demo link\n- Screenshots of the main experience\n- Short demo video (optional)")
+                        page.fill("#editor-field-criteria-text", "- Working demo link\n- Screenshots of the main experience\n- Short demo video (optional)")
                         page.screenshot(path=str(shots / "desktop-paste-criteria.png"))
                     page.keyboard.press("Escape")
                 ctx.close()
@@ -162,9 +162,9 @@ def audit(channel: str, out: Path) -> int:
             check("export dialog opens from the keyboard", page.evaluate("document.getElementById('export-dialog').open"))
             page.keyboard.press("Escape")
             check("focus returns to Export handoff", page.evaluate("document.activeElement?.id") == "export-button", active())
+            page.focus(".nav-item[data-view=evidence]")
+            page.keyboard.press("Enter")
             if page.locator("#paste-criteria").count():
-                page.focus(".nav-item[data-view=evidence]")
-                page.keyboard.press("Enter")
                 page.focus("#paste-criteria")
                 page.keyboard.press("Enter")
                 page.keyboard.type("Working demo link\nScreenshots (optional)")
@@ -173,6 +173,8 @@ def audit(channel: str, out: Path) -> int:
                 page.keyboard.press("Enter")
                 titles = page.locator(".criterion h3").all_inner_texts()
                 check("paste criteria works with the keyboard only", "Working demo link" in titles and "Screenshots" in titles, "; ".join(titles))
+                check("focus returns to Paste a checklist after saving", page.evaluate("document.activeElement?.id") == "paste-criteria", active())
+                check("optional marker from the pasted line is applied", page.locator(".criterion-meta p").last.inner_text().startswith("Optional"), page.locator(".criterion-meta p").last.inner_text())
             # Visible focus indicator on a button.
             page.focus("#load-sample")
             page.keyboard.press("Shift+Tab")
