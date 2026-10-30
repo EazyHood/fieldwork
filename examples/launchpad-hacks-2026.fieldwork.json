@@ -1,0 +1,182 @@
+{
+  "project": {
+    "id": "eeb92602-8c70-4ca4-a6ce-72f3ae41334f",
+    "title": "Fieldwork - LaunchPad Hacks 2026 entry",
+    "deadline": "2026-11-20"
+  },
+  "members": [
+    {
+      "id": "me",
+      "name": "EazyHood"
+    }
+  ],
+  "capacity": [],
+  "criteria": [
+    {
+      "id": "d64e2b78-a766-456f-b321-4890443b5dc3",
+      "title": "Devpost project page with name, short pitch and team members",
+      "required": true
+    },
+    {
+      "id": "9cfc9845-7155-40fd-9012-0038787e494d",
+      "title": "Problem, intended users, solution, technologies, challenges and what was learned",
+      "required": true
+    },
+    {
+      "id": "cb723052-c4c8-49c3-8de1-a5a7911d6839",
+      "title": "Working demo link, downloadable build or recorded walkthrough, with setup steps",
+      "required": true
+    },
+    {
+      "id": "7aa4873b-e02e-45fc-aeca-31630bf7a563",
+      "title": "Screenshots of the main experience",
+      "required": true
+    },
+    {
+      "id": "a2ecf671-4c4e-4bd1-ba8f-89dc843ed716",
+      "title": "Short demo video of about 2-3 minutes",
+      "required": false
+    },
+    {
+      "id": "bffb738c-4161-4a4f-a4df-3ab91e4ed55e",
+      "title": "Source-code or project-file link",
+      "required": true
+    },
+    {
+      "id": "2340a883-9f41-4764-b197-1e0122b50659",
+      "title": "Credits for libraries, assets, AI assistance and pre-existing work",
+      "required": true
+    },
+    {
+      "id": "f6992c7b-bbd1-496a-8829-02bd21c2b39c",
+      "title": "Work completed during October 16 - November 20, 2026 clearly identified",
+      "required": true
+    },
+    {
+      "id": "97a06080-0c8d-4836-ba9d-30a053e182ba",
+      "title": "Limitations explained honestly",
+      "required": true
+    },
+    {
+      "id": "b83d2aaa-699c-41bf-bcc4-680bbd990b93",
+      "title": "Judging links accessible through November 25, 2026",
+      "required": true
+    }
+  ],
+  "tasks": [
+    {
+      "id": "456f4022-c7ab-44a3-b980-b6715b9d1b7e",
+      "title": "Create EazyHood/fieldwork and push (PUBLICAR.md, step 1)",
+      "criterionId": "bffb738c-4161-4a4f-a4df-3ab91e4ed55e",
+      "ownerId": "me",
+      "minutes": 15,
+      "status": "todo"
+    },
+    {
+      "id": "b2d24894-3738-4e70-932a-f1a0c08c7963",
+      "title": "Turn on GitHub Pages and open the mirror (PUBLICAR.md, step 2)",
+      "criterionId": "b83d2aaa-699c-41bf-bcc4-680bbd990b93",
+      "ownerId": "me",
+      "minutes": 10,
+      "status": "todo"
+    },
+    {
+      "id": "81deed1e-4e90-47df-a0ec-6bcd0441cef3",
+      "title": "Paste the new Devpost story and add the repo and mirror links",
+      "criterionId": "9cfc9845-7155-40fd-9012-0038787e494d",
+      "ownerId": "me",
+      "minutes": 20,
+      "status": "todo"
+    },
+    {
+      "id": "9920c747-b7a9-4136-9c5a-da613d367e3e",
+      "title": "Upload three captures from docs/screenshots to Devpost",
+      "criterionId": "7aa4873b-e02e-45fc-aeca-31630bf7a563",
+      "ownerId": "me",
+      "minutes": 10,
+      "status": "todo"
+    },
+    {
+      "id": "db382706-47a1-4a57-848b-b2f9756f024e",
+      "title": "Re-open every judging link on Nov 21",
+      "criterionId": "b83d2aaa-699c-41bf-bcc4-680bbd990b93",
+      "ownerId": "me",
+      "minutes": 10,
+      "status": "todo"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "40d98961-5318-4c01-b78b-09e394d94d98",
+      "criterionId": "d64e2b78-a766-456f-b321-4890443b5dc3",
+      "title": "Devpost project page",
+      "location": "https://devpost.com/software/fieldwork-ba0fn7",
+      "verified": true,
+      "note": "Checked by Claude Code on 2026-10-29: name, pitch and 'Created by Eazy Hood' are shown."
+    },
+    {
+      "id": "ea81952f-39e4-4dad-b48c-197f733acdb2",
+      "criterionId": "9cfc9845-7155-40fd-9012-0038787e494d",
+      "title": "Devpost story sections",
+      "location": "https://devpost.com/software/fieldwork-ba0fn7",
+      "verified": false,
+      "note": "Read on 2026-10-29: problem, solution, technologies and challenges are there; intended users are not named and there is no 'What I learned' section yet."
+    },
+    {
+      "id": "7cc081f8-3c64-45d4-af27-6793fcf043ec",
+      "criterionId": "cb723052-c4c8-49c3-8de1-a5a7911d6839",
+      "title": "Public demo",
+      "location": "https://fieldwork-eazyhood.chicridge11.chatgpt.site/",
+      "verified": true,
+      "note": "HTTP 200 on 2026-10-29. Setup steps are in the README."
+    },
+    {
+      "id": "6b18f8a8-d5b0-461a-8fe0-64dc7a6eea48",
+      "criterionId": "7aa4873b-e02e-45fc-aeca-31630bf7a563",
+      "title": "New captures",
+      "location": "docs/screenshots/",
+      "verified": false,
+      "note": "Real headless captures from 2026-10-29. Not uploaded to the Devpost gallery yet."
+    },
+    {
+      "id": "be273e6e-f715-4f77-99c4-2c077059270b",
+      "criterionId": "a2ecf671-4c4e-4bd1-ba8f-89dc843ed716",
+      "title": "Walkthrough video",
+      "location": "https://youtu.be/1QTEH5Anfo8",
+      "verified": false,
+      "note": "Public per the 2026-10-21 receipt. Not reopened today. It shows the Oct 16 version, without Paste a checklist."
+    },
+    {
+      "id": "7dc0ad05-d4ee-4fd0-9cba-c9dce815653b",
+      "criterionId": "bffb738c-4161-4a4f-a4df-3ab91e4ed55e",
+      "title": "GitHub repository",
+      "location": "https://github.com/EazyHood/fieldwork",
+      "verified": false,
+      "note": "Prepared locally; returns 404 until it is published."
+    },
+    {
+      "id": "852ca7b3-d640-4315-ae4d-9ee2c85dc4f8",
+      "criterionId": "2340a883-9f41-4764-b197-1e0122b50659",
+      "title": "README credits",
+      "location": "README.md#credits",
+      "verified": false,
+      "note": "Codex and Claude Code credited in the README. Devpost still credits only Codex."
+    },
+    {
+      "id": "4292dbaf-20cc-4b59-9d04-226ef622fea8",
+      "criterionId": "f6992c7b-bbd1-496a-8829-02bd21c2b39c",
+      "title": "README build log",
+      "location": "README.md#built-during-oct-16--nov-20-2026",
+      "verified": false,
+      "note": "Commit dates listed. Not on the Devpost page yet."
+    },
+    {
+      "id": "8c7d4ccf-45c1-4544-95ff-7b7ec3c37e6b",
+      "criterionId": "97a06080-0c8d-4836-ba9d-30a053e182ba",
+      "title": "Devpost 'Challenges and limits'",
+      "location": "https://devpost.com/software/fieldwork-ba0fn7",
+      "verified": true,
+      "note": "Read on 2026-10-29: limits stated, no user testing claimed."
+    }
+  ]
+}
