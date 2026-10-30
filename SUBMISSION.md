@@ -1,61 +1,84 @@
-# Fieldwork — draft submission copy
+# Devpost story (LaunchPad Hacks 2026)
 
-**Event:** LaunchPad Hacks  
-**Author:** EazyHood — Universidad del Magdalena (UMagdalena)  
-**Build date:** October 16, 2026  
-**Status:** Public app and source download; submission copy remains a local draft. No Devpost draft or completed submission is confirmed.
+Text for https://devpost.com/software/fieldwork-ba0fn7 . Updated 2026-10-29. Every number below comes from a file in this repository.
 
-**Try it:** https://fieldwork-eazyhood.chicridge11.chatgpt.site/  
-**Source and local build:** https://fieldwork-eazyhood.chicridge11.chatgpt.site/source.zip
+---
 
-## Tagline
-
-Plan the work, prove each criterion, and see what will not fit before the deadline.
+**Tagline:** Plan the work, prove each criterion, and see what will not fit before the deadline.
 
 ## Inspiration
 
-A submission checklist can look complete while its proof is missing. A finished demo task may still lack a recording, an accessible artifact or a reviewed README. Teams also need to know whether the remaining work fits the people who actually own it. Fieldwork keeps those two questions visible in one project.
+A submission checklist can look complete while its proof is missing. A finished demo task may still lack a link that opens, a screenshot or a README a judge can follow. And "we have time" is often true for the team but false for the one person who owns the remaining work.
+
+## Who it is for
+
+Students handing in a course project or a hackathon entry, alone or in a small team, in the last days before a deadline. I'm an agronomy student finishing my degree in December 2026 and I enter hackathons while studying. The first real project I planned with Fieldwork is this entry.
 
 ## What it does
 
-Fieldwork connects rubric criteria to evidence and separately tracks the tasks needed to prepare a submission. Each evidence item has a location and an explicit team-reported verification state. Each pending task has an owner and a duration estimate. A deterministic planner distributes the work across that person's available dates and minutes through the deadline and reports any unscheduled remainder.
+Fieldwork keeps two questions apart:
 
-The project can be carried as a JSON file. A Markdown handoff gathers evidence, workload and remaining gaps. An iCalendar download creates date-only workload reminders for import into the user's calendar; it sends no invitations and invents no appointment hours.
+1. **Which required criterion has no reviewed evidence?** Each criterion gets evidence items with a location and an explicit "reviewed by our team" flag. Marking a task done never creates evidence.
+2. **Does the remaining work fit the people who own it?** Each pending task has an owner and an estimate. A deterministic planner fills that owner's declared minutes up to the deadline and lists the work that does not fit.
 
-## How it was built
+You can paste a whole rubric at once, record evidence, plan the work, and export a JSON workspace, a Markdown handoff or an all-day `.ics` workload calendar. Everything runs in the browser: no account, no API key, no server-side data.
 
-The implementation uses browser JavaScript modules, plain HTML and CSS, and a small Node.js static server for the downloadable local build. The public site uses a self-contained Worker to serve the application and source ZIP. The planner and exporters use no external dependencies. Both delivery paths use a fixed file allowlist, no project-data endpoints, and a browser policy that blocks data connections.
+## Using it on this entry (new since the first submission)
 
-The planning contract is portable JSON. Validation rejects invalid dates, unknown references, duplicate IDs and duplicate person/date capacity. Scheduling preserves task priority, respects ownership and capacity, splits tasks across dates and exposes deficits. Calendar text is escaped and folded for iCalendar compatibility.
+On Oct 29 I entered the 10 LaunchPad Hacks submission requirements into a new Fieldwork project.
 
-## What makes it useful
+- **The problem I hit:** the only way in was one dialog per criterion, 43 interface steps for 10 lines, plus deleting the starter criterion by hand.
+- **The change:** **Paste a checklist**. Paste the list as it comes from a syllabus or contest page; bullets, numbers and `[ ]` boxes are stripped, `(optional)` marks optional lines, duplicates are skipped and an untouched starter criterion is replaced.
+- **After:** the same list takes 1 dialog and 5 steps. This is a count of interface steps for one list, measured by a script in the repo, not a timed user study.
 
-The main decision is concrete: which criterion lacks checked proof, and which owner's remaining work does not fit? Marking a task done changes work accounting without manufacturing evidence. Conversely, an evidence item marked verified records that declaration without pretending that all related tasks are done. The synthetic example makes both situations visible.
+The workspace also told me the truth about my own entry: 3 of 9 required criteria had reviewed evidence, this story did not name its users or say what I learned, the source was not on GitHub yet, and 65 minutes of remaining work had no time declared. This update fixes the story and the source link; the rest is on my task list in Fieldwork.
 
-## Challenges and limits
+## How I built it
 
-Task completion, evidence verification and an actual contest submission are different events. Fieldwork preserves that distinction. It does not inspect files, test link access, evaluate rubric quality or determine eligibility. Durations are estimates; the planner has no task dependencies or productivity model. Deadlines are calendar dates, so users must check the contest's exact closing hour separately.
+Plain HTML, CSS and browser JavaScript modules; no runtime dependencies. The planner validates the portable JSON (dates, references, duplicate IDs, limits), schedules tasks in priority order against each owner's capacity, splits them across days and reports deficits. Exports escape and fold calendar text. A small Node.js server runs it locally; a self-contained Worker serves the public site, and GitHub Pages hosts a mirror. Both block all network connections from the page through a Content Security Policy.
 
-All included names, tasks, schedules and evidence artifacts are synthetic demonstration data. No participant testing, adoption figures, time savings or competition results are claimed.
+## Testing and accessibility
 
-## Testing
+- **27/27 automated tests:** owner-specific capacity, splitting, deficits, done-versus-evidence, leap days, malformed input, calendar escaping, the checklist parser, the local server allowlist and the Worker build.
+- **axe-core 4.10.2 in headless Edge** on every view and dialog, desktop and mobile. The first run found 2 problems (low contrast on criterion numbers; the skip link did not move focus). After the fixes: 0 violations in 14 states.
+- **Keyboard-only walkthrough:** 21/21 checks, including focus trapped in dialogs, Escape closing them, focus returning to the opener, and pasting a checklist without a mouse.
 
-The automated suites passed **25/25 tests**, checking owner-specific capacity, splitting work across dates, overbooking prevention, deficits, done-versus-evidence behavior, reproducibility, leap days and malformed inputs. They also check calendar escaping and date-only events, the local server's file allowlist and browser policy, and the public Worker/source archive. The real recorded browser walkthrough is separate from these automated checks. Run `npm test` against the exact submitted version and preserve its output with the final evidence package.
+## Challenges
 
-## AI assistance disclosure
+Keeping "done", "proved" and "submitted" as three different things. It is tempting to tick evidence when a task is ticked. Fieldwork refuses to: a changed criterion even clears its evidence review flags.
 
-OpenAI Codex assisted with implementation, documentation and automated testing under EazyHood's direction. AI assistance is part of the development process. This project does not claim independently conducted user research or human-only authorship.
+## What I learned
 
-## Next steps
+- The slowest part of planning was not the planning: it was typing the rubric in. One paste box removed most of the friction.
+- Using the tool on my own entry found gaps in my own Devpost story that I had missed.
+- Automated tests did not catch the contrast and focus problems. axe and a keyboard pass did.
+- Being honest about the numbers is easier when they come from a script that anyone can rerun.
 
-Evaluate the workflow with real teams, measure whether the evidence/capacity distinction helps their decisions, and use that feedback before adding task dependencies or shared editing. These are proposed next steps, not completed work.
+## Limits
 
-## Available artifacts and remaining submission work
+- Evidence flags are declarations. Fieldwork never opens files, tests links, grades quality or decides eligibility.
+- No task dependencies and no productivity model; deadlines are dates, not times.
+- Nothing is saved automatically; export before closing the tab. No live collaboration.
+- The only real use so far is mine. No other users, adoption or time savings are claimed.
+- The video shows the October 16 version, before Paste a checklist and the accessibility fixes.
 
-- Public demo: https://fieldwork-eazyhood.chicridge11.chatgpt.site/
-- Source and downloadable local build: https://fieldwork-eazyhood.chicridge11.chatgpt.site/source.zip. This is a source archive; no separate public GitHub repository is claimed.
-- Screenshot: real frames from the recorded application are available locally; select and attach the final image in the submission form.
-- Optional video: a reviewed 2:42 walkthrough exists locally, using the fictional sample, synthetic narration and captions. Upload and an accessible video URL are pending.
-- Devpost: no saved project draft or final submission has been confirmed; preserve the actual acknowledgement after submitting.
+## Built during the event
 
-Reviewed event summary: useful working technology; source where possible; demo/downloadable build; screenshot; optional 2–3 minute video; innovation, usefulness, implementation and presentation rated 1–5. Stated deadline: November 20, 2026. Recheck the [official event](https://launchpad-hacks.devpost.com/) and [rules](https://launchpad-hacks.devpost.com/rules) before the final submission.
+LaunchPad Hacks opened on Oct 16, 2026. The first version (planner, interface, exports, tests, public build) was built and committed on Oct 16 (3 commits, 15:39–16:17 UTC−5). The Devpost entry and video followed on Oct 21. On Oct 29 I added the accessibility fixes, Paste a checklist, the real-use workspace, screenshots, the GitHub repository and the Pages mirror. The README has the dated commit list.
+
+## AI assistance and credits
+
+OpenAI Codex assisted with the implementation, documentation and tests of the Oct 16 version under my direction. Claude Code (Anthropic) did the Oct 29 accessibility audit and fixes, the Paste a checklist feature, the measurement scripts and the repository documentation. axe-core and Playwright are used only for the development audit. No third-party images, fonts or datasets; sample names are fictional.
+
+## What's next
+
+Ask two classmates to plan a real end-of-semester delivery with it and change one thing based on what they hit. That has not happened yet.
+
+## Try it
+
+- Latest app (GitHub Pages, includes Paste a checklist): https://eazyhood.github.io/fieldwork/ — press **Load sample**, then **Delivery plan**.
+- Original link (ChatGPT Sites, Oct 16 build): https://fieldwork-eazyhood.chicridge11.chatgpt.site/
+- Source: https://github.com/EazyHood/fieldwork
+- Video (Oct 16 version): https://youtu.be/1QTEH5Anfo8
+
+**Built with:** html, css, javascript, node.js, github-pages, axe-core, playwright

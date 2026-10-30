@@ -1,75 +1,108 @@
 # Fieldwork
 
-Fieldwork helps a small team turn a submission rubric into evidence and a feasible daily workload. A task marked done does not make its criterion ready: the evidence has its own location and verification state. Pending work is allocated to each owner's available minutes before the deadline, and any remaining deficit stays visible.
+**Plan the work, prove each criterion, and see what will not fit before the deadline.**
 
-Built on October 16, 2026, for the LaunchPad Hacks submission workflow. Author: **EazyHood — Universidad del Magdalena (UMagdalena)**. Development used **OpenAI Codex assistance**. The included example is synthetic; no user study, adoption, prize or measured productivity outcome is claimed.
+A submission checklist can look complete while its proof is missing: the demo task is done, but nobody recorded where the demo is or checked that it opens. Fieldwork keeps two questions apart for a student handing in a course project or a hackathon entry:
 
-## Public app and source
+1. **Which required criterion has no reviewed evidence?** Each criterion gets evidence items with a location and an explicit "reviewed by our team" flag. Marking a task done never creates evidence.
+2. **Does the remaining work fit the people who own it?** Each pending task has an owner and an estimate. A deterministic planner fills that person's declared minutes up to the deadline and shows the work that does not fit.
 
-[Open Fieldwork](https://fieldwork-eazyhood.chicridge11.chatgpt.site/) or [download the source and local build](https://fieldwork-eazyhood.chicridge11.chatgpt.site/source.zip). The page, browser modules and source ZIP were accessible through anonymous HTTP requests on October 16, 2026. The public Worker serves the same application locally in the browser, without a project-data API or account.
+It runs entirely in the browser. No account, no API key, no server-side data.
 
-A **2:42** walkthrough of the actual app has been recorded and edited with synthetic narration and captions. It shows the fictional example, the capacity change, and exporting/importing the workspace. The reviewed final MP4 is still local; no public video URL or completed Devpost submission is claimed yet.
+## Try it
 
-## Run locally
+- **Latest app (GitHub Pages):** https://eazyhood.github.io/fieldwork/ (the five static files of `main`, deployed by `.github/workflows/pages.yml` after the tests pass)
+- **Original link (ChatGPT Sites):** https://fieldwork-eazyhood.chicridge11.chatgpt.site/ (submitted on Oct 21; serves the Oct 16 build until it is redeployed)
+- **Fastest path:** press **Load sample** (fictional "Campus water audit"), then open **Delivery plan**. It shows a task marked done whose criterion still has no evidence, and 30 minutes of Maya's work that does not fit her time.
+- **Your own rubric:** press **New project**, then **Paste a checklist** on the Evidence view and paste your syllabus or contest list, one criterion per line.
 
-Requires Node.js 22 or newer. No dependencies, account, API key or external service are needed.
-
-```sh
-npm start
-```
-
-Open [Fieldwork on localhost](http://127.0.0.1:4174). Stop the server with Ctrl+C. The equivalent command is `node server.mjs`.
+Run locally (Node.js 22 or newer, no dependencies):
 
 ```sh
-npm test
+npm start        # http://127.0.0.1:4174
+npm test         # 27 tests: planner, checklist parser, exports, local server, Worker build
 ```
-
-The dependency-free test suite exercises planning, date validation, evidence accounting, calendar escaping, the local static server and the public Worker/source package. The equivalent command is `node --test *.test.mjs`.
-
-The current suite passed **25/25 tests**. The recorded browser walkthrough and anonymous HTTP access checks are separate evidence; automated tests alone do not establish usability or real-world productivity gains.
 
 ## Use
 
-1. Start with the synthetic example or enter a project title and deadline.
-2. Add members and each person's available minutes on individual dates.
-3. Record rubric criteria, task owners, estimates and task status.
-4. Record each criterion's evidence location and explicitly mark it verified after reviewing the actual artifact. Fieldwork records that declaration; it does not open or evaluate the evidence.
-5. Review scheduled work, missing or unchecked evidence, and the minutes that do not fit.
-6. Export the portable project JSON, a Markdown handoff or a calendar file. Import a saved JSON manually to resume or move between computers.
+1. **New project** → **Edit title & deadline**. The deadline is a calendar date; check the contest's exact closing hour yourself.
+2. **Paste a checklist** (or **+ Add criterion** one at a time). Bullets, numbers and `[ ]` boxes are removed; end a line with `(optional)` to mark it optional; lines already in the rubric are skipped. Undo is available.
+3. **+ Record evidence** for each criterion: a file path or link and what a reviewer should check. Tick the review box only after opening it.
+4. **Tasks**: add the remaining work with an owner and an estimate in minutes. List order is priority.
+5. **Capacity**: enter each person's free minutes per day.
+6. **Delivery plan**: read the gaps, then **Export handoff** as JSON (to continue later), Markdown (to share) or an all-day `.ics` workload calendar.
 
-The deadline is a **calendar date**; capacity on that date is included. Fieldwork does not model the exact time or timezone of a contest's closing hour. Check the event's official deadline and leave a buffer.
+## Real use: this project's own LaunchPad Hacks entry
 
-## Data and exports
+The only real case behind this release is the author's own. On 2026-10-29 the LaunchPad Hacks 2026 submission requirements (10 lines, one optional, paraphrased from the [event page](https://launchpad-hacks.devpost.com/) into [`examples/launchpad-hacks-2026-requirements.txt`](examples/launchpad-hacks-2026-requirements.txt)) were entered into a new Fieldwork project by clicking through the UI with Playwright ([`tools/dogfood/real_workspace.py`](tools/dogfood/real_workspace.py)). The exported workspace and handoff are in [`examples/`](examples/).
 
-The static server serves a fixed set of local application files. It has no API, upload or save endpoint and writes no project data. Browser policy blocks network connections. JSON import/export, handoff and calendar downloads happen locally in the browser. Treat exported files as documents that may contain private names, links and plans; share them deliberately.
+What it surfaced:
 
-Do not rely on a tab as your only copy. Use **Export JSON** to save a durable backup before closing, clearing browser data or moving devices. Sharing a JSON file is a manual handoff, not synchronized collaboration. Each project keeps a persistent UUID in that file; editing its name does not make it a new project or reset its calendar identity.
+| | Before (commit `b4b80f3`) | After (`Paste a checklist`) |
+|---|---|---|
+| Entering the 10 requirements | 10 dialogs, **43 actions** (copy, type, toggle optional, save per line, then delete the starter criterion) | 1 dialog, **5 actions** |
+| Starter criterion | had to be removed by hand | replaced automatically when untouched |
 
-For a reproducible synthetic walkthrough, import `example.fieldwork.json` and set the planning date to October 16, 2026. It starts with a 30-minute capacity deficit and an analysis task marked done without evidence. `example-handoff.md` and `example-workload.ics` are matching example exports. All names, review flags and locations are illustrative; referenced files are not attached. The calendar's export timestamp is fixed fixture metadata, not a scheduled appointment. The UI accepts JSON imports up to 32 MB.
+Measured with [`tools/dogfood/enter_rubric.py`](tools/dogfood/enter_rubric.py); raw results in [`docs/improvement/`](docs/improvement/). An "action" is one click, one field fill or one copy from the source page. This is a count of interface steps for one person and one list, not a timed user study.
 
-The Markdown handoff lists criteria, evidence states, daily workloads and unscheduled minutes. It makes no claim that evidence was independently evaluated or that a submission was accepted. JSON, Markdown and calendar exports include evidence references, not the referenced files.
+The workspace also showed real gaps in the entry itself: 3 of 9 required criteria had reviewed evidence, the Devpost story did not name its intended users or say what was learned, the source link was not public yet, and 65 minutes of remaining work had no declared time. Those findings drove the repository, the Pages mirror and the updated story.
 
-The `.ics` calendar contains one all-day workload reminder per person/date. Each reminder lists its allocated tasks and minutes, uses a transparent calendar status and has no invented start time or invitees. Downloading the file does not send invitations or modify a calendar. Review your calendar application's import behavior to avoid duplicate reminders.
+## Accessibility
+
+[`tools/a11y/audit.py`](tools/a11y/audit.py) runs **axe-core 4.10.2** (WCAG 2.0/2.1/2.2 A and AA plus best practices) in headless Microsoft Edge through Playwright on every view and dialog at 1366×900 and 390×844, then a keyboard-only walkthrough.
+
+- **Baseline (2026-10-29, before fixes):** 2 violations (`color-contrast` on the criterion numbers, desktop and mobile) and 1 keyboard failure (the skip link did not move focus into the main region). [Report](docs/a11y/2026-10-29-baseline.json).
+- **After fixes:** 0 axe violations in 14 audited states and 21/21 keyboard checks passing, including Tab/Space/Enter on navigation, task checkboxes and Undo, focus trapped in modal dialogs, Escape closing them and focus returning to the button that opened them, and pasting a checklist with the keyboard only. [Report](docs/a11y/latest/a11y-report.json).
+
+```sh
+npm --prefix tools/a11y install          # axe-core only, development use
+python tools/a11y/audit.py               # needs Python Playwright and Edge (or --channel chrome)
+```
+
+axe finds a subset of accessibility problems. No screen-reader session or testing with disabled users has been done.
+
+## Limits
+
+- Evidence flags are the team's own declarations. Fieldwork never opens files, tests links, grades quality or decides eligibility.
+- Estimates are estimates: there are no task dependencies and no productivity model. Deadlines are dates, not times.
+- Nothing is saved automatically. Export JSON before closing the tab. Sharing a JSON file is a manual handoff, not live collaboration.
+- The only real use so far is the author's own entry. No other users, adoption or time savings are claimed.
+- The walkthrough video (https://youtu.be/1QTEH5Anfo8) shows the October 16 version, before **Paste a checklist** and the accessibility fixes.
+
+## Built during Oct 16 – Nov 20, 2026
+
+LaunchPad Hacks opened on October 16, 2026 at 00:00 ET (October 15, 23:00 in Colombia). The earliest commit and the earliest source-file timestamp are both from October 16. Times are UTC−5 (Colombia), from `git log`:
+
+| Date | Commits | What |
+|---|---|---|
+| Oct 16, 15:39–16:17 | 3 | Whole first version: planner, interface, JSON/Markdown/ICS exports, local server, public Worker build, 25 tests, docs. Source files carry Oct 16 timestamps from 12:23 onwards. `build-site.mjs` and `site-worker.mjs` are shared with another project the same author built that day. |
+| Oct 21 | — | Devpost entry and public video submitted (no code change). |
+| Oct 29, from 20:44 | see `git log` | axe and keyboard audit with two fixes; **Paste a checklist** with 2 new tests; real-use workspace and captures; GitHub Pages workflow; this README. |
+
+The first three commits were rewritten on Oct 29 only to replace the author email with GitHub's no-reply address and to drop the hosting project identifier; their dates and content are unchanged.
+
+## Credits
+
+- Author and direction: **EazyHood** (agronomy student, Universidad del Magdalena, Colombia).
+- **OpenAI Codex** assisted with the implementation, documentation and tests of the October 16 version under EazyHood's direction.
+- **Claude Code (Anthropic)** did the October 29 work: accessibility audit and fixes, **Paste a checklist**, the dogfooding scripts, the Pages workflow and this README.
+- **axe-core** (Deque Systems, MPL-2.0) and **Playwright** (Microsoft, Apache-2.0) are used only by the development audit, never by the app.
+- No third-party images, fonts or datasets. All names in the sample are fictional.
+
+## Data and privacy
+
+The local server and the public Worker serve a fixed allowlist of files, accept only GET/HEAD and set a Content Security Policy with `connect-src 'none'`; the Pages mirror carries the same policy as a `<meta>` tag. Project data stays in the tab until you export it. Exports contain your text and evidence locations, not the referenced files; review them before sharing.
 
 ## Scheduling rules
 
-- Only pending tasks consume future capacity; tasks marked done do not.
-- Tasks follow the order entered and can be divided across available dates.
-- A task uses only its owner's capacity. Another member's free time cannot conceal that owner's shortfall.
-- The planning date and deadline bound the schedule inclusively. Past and later capacity entries are retained in data but excluded from allocations.
-- Each person/date has one capacity entry. Minutes are integers; invalid dates, unknown owners and duplicate IDs are rejected.
-- Evidence marked verified can cover a criterion even when related tasks remain pending. Task progress and evidence are deliberately separate records.
-
-This is a feasibility aid based on estimates. It does not optimize dependencies, predict productivity, establish evidence quality or guarantee contest eligibility.
+- Only pending tasks consume capacity, in list order, split across days if needed.
+- A task uses only its owner's capacity; someone else's free time never hides an owner's shortfall.
+- The planning date and the deadline bound the schedule inclusively; entries outside are kept but ignored.
+- One capacity entry per person per day; invalid dates, unknown owners and duplicate IDs are rejected on import.
+- Reviewed evidence can cover a criterion while related tasks are still pending, and vice versa.
 
 ## Source map
 
-`planner.mjs` contains validation, scheduling and text exports. `PLANNER.md` documents its portable contract. `app.mjs`, `index.html` and `styles.css` implement the interface. `sample.mjs` contains the synthetic starting data. `server.mjs` serves only those application files on `127.0.0.1:4174` with a restrictive content security policy. Test files cover the core and server independently.
+`planner.mjs` (validation, scheduling, exports, checklist parser; contract in `PLANNER.md`) · `app.mjs`, `index.html`, `styles.css` (interface) · `sample.mjs` (fictional sample) · `server.mjs` (local static server) · `site-worker.mjs`, `build-site.mjs` (public Worker build, see `HOSTING.md`) · `*.test.mjs` (tests) · `tools/` (accessibility audit and real-use scripts) · `examples/` (sample and real workspaces).
 
-`site-worker.mjs` serves the published application and source download. `build-site.mjs` embeds the allowed files into one Worker while preserving the existing Sites project identity. See `HOSTING.md` for the build process and its limits.
-
-## LaunchPad submission preparation
-
-The reviewed event checklist calls for useful working technology, a demo or downloadable build, at least one screenshot, and source where possible. A 2–3 minute video is optional. The supplied judging summary rates innovation, usefulness, implementation and presentation from 1 to 5. The stated deadline is **November 20, 2026**; verify the exact displayed closing time on [LaunchPad Hacks](https://launchpad-hacks.devpost.com/) before submitting. `SUBMISSION.md` is draft submission copy and `DEMO.md` is the recording guide. Publishing the app and producing the local video do not establish a completed Devpost submission.
-
-Licensed under MIT; see `LICENSE`.
+MIT licensed; see `LICENSE`.
