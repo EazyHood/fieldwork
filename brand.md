@@ -1,6 +1,6 @@
 # Fieldwork — design direction
 
-A practical student delivery desk, informed by Jhona's CUADERNO and TALLER references. Use an ink-blue navigation rail, pale notebook surfaces, restrained orange for unresolved work, and visible rules that connect evidence to the rubric.
+A practical student delivery desk with a notebook-and-workshop feel. Use an ink-blue navigation rail, pale notebook surfaces, restrained orange for unresolved work, and visible rules that connect evidence to the rubric.
 
 - Ink #183747; canvas #f3f5f2; white #ffffff; text #1f3039; muted #596c75; accent #c4512c; success #22614d.
 - System sans for legibility, Georgia for the project title. No remote fonts, icon packages or analytics.

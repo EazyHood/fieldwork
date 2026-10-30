@@ -14,6 +14,8 @@ const PROJECTS = {
   },
 };
 const COMMON_SOURCE = ['package.json', 'server.mjs', 'server.test.mjs', 'build-site.mjs', 'build-site.test.mjs', 'site-worker.mjs', 'HOSTING.md', 'README.md', 'SUBMISSION.md', 'DEMO.md', 'VALIDATION.md', 'LICENSE', 'LEEME.md', 'EMPEZAR.md', 'iniciar.cmd', 'brand.md', '.gitignore'];
+// Local working notes: packaged when present on disk, skipped in a clean checkout of the public repository.
+const OPTIONAL_SOURCE = new Set(['LEEME.md', 'EMPEZAR.md']);
 const TYPE = { html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', mjs: 'text/javascript; charset=utf-8' };
 
 // ZIP STORE deliberately has no compression dependency. Stable ordering and the
@@ -102,6 +104,9 @@ export async function collectArtifacts(projectRoot = ROOT) {
   const assets = {};
   const sourceEntries = [];
   for (const name of [...new Set([...config.assets, ...COMMON_SOURCE, ...config.sources])]) {
+    if (OPTIONAL_SOURCE.has(name)) {
+      try { await lstat(resolve(projectRoot, name)); } catch (error) { if (error.code === 'ENOENT') continue; throw error; }
+    }
     const bytes = await readSource(name);
     sourceEntries.push({ name, bytes });
     if (config.assets.includes(name)) {
