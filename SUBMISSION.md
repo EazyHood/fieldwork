@@ -1,6 +1,6 @@
 # Devpost story (LaunchPad Hacks 2026)
 
-Text for https://devpost.com/software/fieldwork-ba0fn7 . Updated 2026-10-29. Every number below comes from a file in this repository.
+Text for https://devpost.com/software/fieldwork-ba0fn7 . Updated 2026-10-29 (sceptic review 2026-10-29: dogfooding disclosed as scripted; no step count presented as time). Every number below comes from a file in this repository.
 
 ---
 
@@ -25,7 +25,7 @@ You can paste a whole rubric at once, record evidence, plan the work, and export
 
 ## Using it on this entry (new since the first submission)
 
-On Oct 29 I entered the 10 LaunchPad Hacks submission requirements into a new Fieldwork project.
+On Oct 29 I put the 10 LaunchPad Hacks submission requirements into a new Fieldwork project. So the steps could be counted the same way twice, the entry was replayed through the real interface by a Playwright script in the repo (`tools/dogfood/`).
 
 - **The problem I hit:** the only way in was one dialog per criterion, 43 interface steps for 10 lines, plus deleting the starter criterion by hand.
 - **The change:** **Paste a checklist**. Paste the list as it comes from a syllabus or contest page; bullets, numbers and `[ ]` boxes are stripped, `(optional)` marks optional lines, duplicates are skipped and an untouched starter criterion is replaced.
@@ -49,7 +49,7 @@ Keeping "done", "proved" and "submitted" as three different things. It is tempti
 
 ## What I learned
 
-- The slowest part of planning was not the planning: it was typing the rubric in. One paste box removed most of the friction.
+- Most of the steps went into typing the rubric in, not into planning. One paste box cut them from 43 to 5.
 - Using the tool on my own entry found gaps in my own Devpost story that I had missed.
 - Automated tests did not catch the contrast and focus problems. axe and a keyboard pass did.
 - Being honest about the numbers is easier when they come from a script that anyone can rerun.
@@ -59,7 +59,7 @@ Keeping "done", "proved" and "submitted" as three different things. It is tempti
 - Evidence flags are declarations. Fieldwork never opens files, tests links, grades quality or decides eligibility.
 - No task dependencies and no productivity model; deadlines are dates, not times.
 - Nothing is saved automatically; export before closing the tab. No live collaboration.
-- The only real use so far is mine. No other users, adoption or time savings are claimed.
+- The only real use so far is on my own entry, with an AI assistant scripting the steps. No other users, adoption or time savings are claimed.
 - The video shows the October 16 version, before Paste a checklist and the accessibility fixes.
 
 ## Built during the event
