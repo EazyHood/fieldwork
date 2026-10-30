@@ -1,0 +1,293 @@
+{
+  "url": "http://127.0.0.1:58931/",
+  "axe": "4.10.2",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa",
+    "best-practice"
+  ],
+  "states": [
+    {
+      "state": "desktop:evidence",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            [
+              "article:nth-child(2) > .criterion-meta > .criterion-index"
+            ],
+            [
+              "article:nth-child(3) > .criterion-meta > .criterion-index"
+            ],
+            [
+              "article:nth-child(4) > .criterion-meta > .criterion-index"
+            ],
+            [
+              "article:nth-child(5) > .criterion-meta > .criterion-index"
+            ]
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "count": 2
+        }
+      ],
+      "passes": 38
+    },
+    {
+      "state": "desktop:tasks",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "count": 2
+        }
+      ],
+      "passes": 39
+    },
+    {
+      "state": "desktop:capacity",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "count": 2
+        }
+      ],
+      "passes": 39
+    },
+    {
+      "state": "desktop:plan",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "count": 2
+        }
+      ],
+      "passes": 41
+    },
+    {
+      "state": "desktop:editor-dialog",
+      "violations": [],
+      "incomplete": [],
+      "passes": 24
+    },
+    {
+      "state": "desktop:export-dialog",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "count": 2
+        }
+      ],
+      "passes": 18
+    },
+    {
+      "state": "mobile:evidence",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            [
+              "article:nth-child(2) > .criterion-meta > .criterion-index"
+            ],
+            [
+              "article:nth-child(3) > .criterion-meta > .criterion-index"
+            ],
+            [
+              "article:nth-child(4) > .criterion-meta > .criterion-index"
+            ],
+            [
+              "article:nth-child(5) > .criterion-meta > .criterion-index"
+            ]
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "count": 2
+        }
+      ],
+      "passes": 38
+    },
+    {
+      "state": "mobile:tasks",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "count": 2
+        }
+      ],
+      "passes": 39
+    },
+    {
+      "state": "mobile:capacity",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "count": 2
+        }
+      ],
+      "passes": 39
+    },
+    {
+      "state": "mobile:plan",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "count": 2
+        }
+      ],
+      "passes": 41
+    },
+    {
+      "state": "mobile:editor-dialog",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "count": 1
+        }
+      ],
+      "passes": 24
+    },
+    {
+      "state": "mobile:export-dialog",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "count": 1
+        }
+      ],
+      "passes": 18
+    }
+  ],
+  "keyboard": [
+    {
+      "check": "first Tab reaches the skip link",
+      "ok": true,
+      "detail": "skip|Skip to project"
+    },
+    {
+      "check": "skip link moves focus into main",
+      "ok": false,
+      "detail": "BODY|Skip to project\nFieldworkStudent deliver"
+    },
+    {
+      "check": "Enter on a nav button opens its view",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "focus stays on the activated nav button after re-render",
+      "ok": true,
+      "detail": "nav-item active|\u2611 Tasks"
+    },
+    {
+      "check": "Space also activates nav buttons",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "Space toggles a task checkbox",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "focus returns to the toggled checkbox after re-render",
+      "ok": true,
+      "detail": "task-method-task|"
+    },
+    {
+      "check": "Undo is keyboard operable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "Enter opens the editor dialog",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "focus moves inside the open dialog",
+      "ok": true,
+      "detail": "close-dialog|\u00d7"
+    },
+    {
+      "check": "Tab stays trapped inside the modal dialog",
+      "ok": true,
+      "detail": "editor-field-title|"
+    },
+    {
+      "check": "Escape closes the dialog",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "focus returns to the button that opened the dialog",
+      "ok": true,
+      "detail": "edit-project|Edit title & deadline"
+    },
+    {
+      "check": "Enter submits the dialog form",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "save announces the change in the live region",
+      "ok": true,
+      "detail": "Project details updated. The plan was recalculated."
+    },
+    {
+      "check": "export dialog opens from the keyboard",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "focus returns to Export handoff",
+      "ok": true,
+      "detail": "export-button|Export handoff"
+    },
+    {
+      "check": "focused button shows a visible outline",
+      "ok": true,
+      "detail": "solid 3px"
+    }
+  ],
+  "browser": "msedge 156.0.4314.50",
+  "consoleErrors": [],
+  "summary": {
+    "statesAudited": 12,
+    "axeViolations": 2,
+    "keyboardChecks": 18,
+    "keyboardFailed": 1,
+    "consoleErrors": 0
+  }
+}

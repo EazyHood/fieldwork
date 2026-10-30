@@ -1,0 +1,6 @@
+{
+  "name": "fieldwork-a11y-tools",
+  "private": true,
+  "description": "Development-only accessibility audit dependencies. Not served by the app.",
+  "devDependencies": { "axe-core": "4.10.2" }
+}

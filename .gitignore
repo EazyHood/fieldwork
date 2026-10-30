@@ -5,3 +5,6 @@ node_modules/
 *.zip
 coverage/
 dist/
+.openai/
+tools/a11y/node_modules/
+__pycache__/
