@@ -85,6 +85,6 @@ Ask two classmates to plan a real end-of-semester delivery with it and change on
 
 ---
 
-**Built with (Devpost field):** html, css, javascript, node.js, github-pages, axe-core, playwright
+**Built with (Devpost field):** html, css, javascript, node.js, github, axe-core, playwright (entered as `github-pages`; Devpost stores that tag as `github`)
 
 **"Try it out" links (Devpost field):** https://eazyhood.github.io/fieldwork/ · https://github.com/EazyHood/fieldwork · https://fieldwork-eazyhood.chicridge11.chatgpt.site/
