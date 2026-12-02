@@ -1,5 +1,5 @@
-# Mirrors the five static app files on GitHub Pages after the test suite passes.
-# The ChatGPT Sites deployment (fieldwork-eazyhood.chicridge11.chatgpt.site) stays the primary link.
+# Publishes the five static app files on GitHub Pages after the test suite passes.
+# GitHub Pages serves the current build; the ChatGPT Sites link (fieldwork-eazyhood.chicridge11.chatgpt.site) still serves the Oct 16 build.
 name: Pages mirror
 
 on:

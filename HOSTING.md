@@ -10,6 +10,6 @@ The original `server.mjs`, `npm start`, JSON import/export, Markdown handoff and
 
 Run `npm test` and `npm run check` before building. Build tests validate the actual standalone artifact, static route allowlist, security headers, source archive and hosted footer. Automated local checks do not prove that hosting deployment or browser flows on the public URL succeeded; check those separately.
 
-## GitHub Pages mirror
+## GitHub Pages site
 
 `.github/workflows/pages.yml` runs `npm test` and `npm run check`, then publishes only `index.html`, `styles.css`, `app.mjs`, `planner.mjs` and `sample.mjs` (plus `.nojekyll`) to GitHub Pages. Pages cannot send response headers, so `index.html` carries the same Content Security Policy as a `<meta>` tag (without `frame-ancestors`, which browsers ignore in meta tags). The brand link is relative so the app works under the `/fieldwork/` project path. `python tools/pages/check_pages.py` reproduces that layout locally. The hosting project identifier in `.openai/hosting.json` is kept out of the public repository; `node build-site.mjs` needs it locally only.

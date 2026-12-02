@@ -1,5 +1,7 @@
 # Fieldwork validation record
 
+> Dated record from October 16, 2026, kept as written. It lists 19 tests (planner and server); the commits of that day contain 25, counting the 6 Worker build tests, and the current suite has 27 (see the README).
+
 ## Final browser verification by the primary agent
 
 The final desktop build was exercised in Edge on October 16, 2026. A synthetic evidence reference was added and marked reviewed; the required-criterion count changed from 1/4 to 2/4. Maya's remaining daily capacity was changed from 60 to 90 minutes; the 30-minute deficit became zero, while other evidence gaps stayed visible. The actual downloaded workspace JSON was imported back through the file picker and restored the evidence and capacity. Editing that evidence's location cleared its review flag. Marking every task done resulted in 4/4 done while the delivery plan still reported missing/unreviewed evidence. Screenshots and the browser-exported synthetic JSON are included in the delivery package. No actual evidence file was evaluated or attached, and no invitations were sent.
